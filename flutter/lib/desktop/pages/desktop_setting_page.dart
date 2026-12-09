@@ -2641,7 +2641,7 @@ class _AboutState extends State<_About> {
       final scrollController = ScrollController();
       return SingleChildScrollView(
         controller: scrollController,
-        child: _Card(title: translate('About RustDesk'), children: [
+        child: _Card(title: 'Sobre o GigaDesk', children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2663,47 +2663,49 @@ class _AboutState extends State<_About> {
                       .marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com/privacy.html');
-                  },
-                  child: Text(
-                    translate('Privacy Statement'),
-                    style: linkStyle,
-                  ).marginSymmetric(vertical: 4.0)),
-              InkWell(
-                  onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString('https://www.gigatec.com.br');
                   },
                   child: Text(
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
+              // GigaDesk: dados da Gigatec
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: const BoxDecoration(color: Color(0xFFD01E2C)),
                 padding:
-                    const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
+                    const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
                 child: SelectionArea(
                     child: Row(
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: const [
                           Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          Text(
-                            translate('Slogan_tip'),
+                            'GIGATEC SISTEMAS LTDA',
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
+                                fontSize: 16,
                                 color: Colors.white),
-                          )
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            'CNPJ 55.256.851/0001-91\n(14) 99692-4850 · gigatec@gigatec.com.br\nwww.gigatec.com.br · Ourinhos - SP',
+                            style: TextStyle(color: Colors.white, height: 1.5),
+                          ),
                         ],
                       ),
                     ),
                   ],
                 )),
-              ).marginSymmetric(vertical: 4.0)
+              ).marginSymmetric(vertical: 4.0),
+              // Aviso exigido pela licença AGPL-3.0 do RustDesk (versões modificadas)
+              SelectionArea(
+                  child: Text(
+                'Baseado no RustDesk (AGPL-3.0) · Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.${license.isNotEmpty ? '\n$license' : ''}',
+                style: TextStyle(
+                    fontSize: 11, color: Theme.of(context).hintColor),
+              )).marginSymmetric(vertical: 6.0)
             ],
           ).marginOnly(left: _kContentHMargin)
         ]),
