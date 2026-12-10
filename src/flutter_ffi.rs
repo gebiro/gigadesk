@@ -1447,6 +1447,15 @@ pub fn main_set_peer_option(id: String, key: String, value: String) {
     set_peer_option(id, key, value)
 }
 
+/// GigaDesk: define se a próxima sessão com este ID abre em "somente visualizar"
+/// (usado pelo link gigadesk://...?view_only=1 vindo do gizap)
+pub fn main_set_peer_view_only(id: String, v: bool) -> SyncReturn<bool> {
+    let mut c = PeerConfig::load(&id);
+    c.view_only.v = v;
+    c.store(&id);
+    SyncReturn(true)
+}
+
 pub fn main_set_peer_option_sync(id: String, key: String, value: String) -> SyncReturn<bool> {
     set_peer_option(id, key, value);
     SyncReturn(true)

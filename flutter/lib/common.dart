@@ -2529,6 +2529,12 @@ List<String>? urlLinkToCmdArgs(Uri uri) {
     return null;
   }
 
+  // GigaDesk: ?view_only=1 abre a sessão em "somente visualizar"; ?view_only=0 destrava
+  final viewOnly = queryParameters['view_only'];
+  if (viewOnly != null && id != null) {
+    bind.mainSetPeerViewOnly(id: id.split('?').first, v: viewOnly == '1');
+  }
+
   List<String> args = List.empty(growable: true);
   if (command != null && id != null) {
     args.add(command);
