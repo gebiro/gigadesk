@@ -283,7 +283,13 @@ fn main() -> Result<(), String> {
         }
         i += 1;
     }
-    let click_setup = args.is_empty() && arg_exe.to_lowercase().ends_with("install.exe");
+    // GigaDesk: "GigaDesk-Suporte.exe" (also "GigaDesk-Suporte (1).exe") opens the installer too.
+    let exe_name = std::path::Path::new(&arg_exe)
+        .file_name()
+        .map(|name| name.to_string_lossy().to_lowercase())
+        .unwrap_or_default();
+    let click_setup = args.is_empty()
+        && (exe_name.ends_with("install.exe") || exe_name.starts_with("gigadesk-suporte"));
     #[cfg(windows)]
     let quick_support = args.is_empty() && win::is_quick_support_exe(&arg_exe);
     #[cfg(not(windows))]
